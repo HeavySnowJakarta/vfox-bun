@@ -5,7 +5,7 @@ PLUGIN = {}
 --- Plugin name
 PLUGIN.name = "bun"
 --- Plugin version
-PLUGIN.version = "0.1.7"
+PLUGIN.version = "0.2.0"
 --- Plugin homepage
 PLUGIN.homepage = "https://github.com/HeavySnowJakarta/vfox-bun"
 --- Plugin license, please choose a correct license according to your needs.
