@@ -6,9 +6,14 @@ The hook tests use vfox's local plugin runner (vfox >= 1.1.1):
 vfox plugin test .
 ```
 
-They stub `os.execute`, so they do not create files or download Bun. The
-platform-specific command is covered for Unix (`ln`) and Windows
-(`mklink`/`copy`).
+They stub `os.execute`, `io.popen` and `/etc/alpine-release`, so they do not
+create files or download Bun:
+
+- `post_install_*_test.lua` cover the platform-specific `bunx` command for Unix
+  (`ln`) and Windows (`mklink`/`copy`).
+- `platform_matrix_test.lua` feeds simulated host probes into the real
+  detection code and checks every asset Bun v1.5.0 publishes (musl, AVX2
+  baseline, Rosetta 2, ARM64 Windows), plus the error for unsupported hosts.
 
 For an end-to-end check against a real installation, register this repository
 as a plugin in a throw-away vfox home and install a Bun release:
