@@ -10,9 +10,17 @@ vfox plugin test .
 stubs `io.popen`, so it checks the version list and the canary channel without
 network access or host commands: only `bun-vX.Y.Z` tags with an archive for the
 platform are versions, `canary` is resolved by its own tag in one request, and
-`latest` stays the newest stable release. The install tests stub `os.execute`,
-so they do not create files or download Bun; the platform-specific command is
-covered for Unix (`ln`) and Windows (`mklink`/`copy`).
+`latest` stays the newest stable release.
+
+`tests/platform_matrix_test.lua` feeds simulated host probes into the real
+detection code and checks every asset Bun v1.5.0 publishes (musl, AVX2
+baseline, Rosetta 2, ARM64 Windows, an x64 vfox emulated on ARM64 Windows),
+plus the error for hosts Bun has no build for. It replaces `io.popen` and the
+`/etc/alpine-release` check (`io.open`) as well.
+
+The install tests stub `os.execute`, so they do not create files or download
+Bun; the platform-specific command is covered for Unix (`ln`) and Windows
+(`mklink`/`copy`).
 
 For an end-to-end check against a real installation, register this repository
 as a plugin in a throw-away vfox home and install a Bun release:
